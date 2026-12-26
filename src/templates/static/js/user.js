@@ -1,6 +1,8 @@
+let treeDataPromise = Promise.resolve();
+
 tables.user = {
   autoWidth: false,
-  responsive: true,
+  responsive: window.matchMedia('(min-width: 768px)').matches,
   columns: [
     {
       title: 'ID',
@@ -165,7 +167,9 @@ tables.user = {
     });
   },
   ajax: function (data, callback, settings) {
-    request.get(`/ovpn/group/${cgid}/users`).then((data) => callback({ data: data?.users, authUser: data?.authUser }));
+    treeDataPromise.then(() => {
+      request.get(`/ovpn/group/${cgid}/users`).then((data) => callback({ data: data?.users, authUser: data?.authUser }));
+    });
   },
 };
 
@@ -748,6 +752,11 @@ function refreshTree(data) {
     expandedIds.add(tree[0].id);
   }
   renderTree(tree, treeMenu);
+
+  if (tree.length > 0) {
+    cgid = tree[0].id;
+    treeMenu.querySelector(`.tree-item[data-id="${cgid}"]`)?.classList.add('selected');
+  }
 }
 
 const contextMenu = document.getElementById('contextMenu');
@@ -883,7 +892,8 @@ $('#treeVpnConfigSumbit').click(function () {
 });
 
 export function getTreeData() {
-  request.get('/ovpn/group').then((data) => {
+  treeDataPromise = request.get('/ovpn/group').then((data) => {
     refreshTree(data);
   });
+  return treeDataPromise;
 }

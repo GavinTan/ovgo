@@ -175,3 +175,977 @@
   .dropdown-toggle::after {
     margin-left: 0;
   }
+
+/* 后台导航在窄屏下改为纵向菜单，避免菜单项挤在一行。 */
+@media (max-width: 991.98px) {
+  #offcanvasNavbar .navbar-nav.flex-row {
+    align-items: stretch;
+    flex-direction: column !important;
+  }
+
+  #offcanvasNavbar .navbar-nav > .nav-item.dropdown > .nav-link {
+    width: 100%;
+    padding: 0.75rem 0;
+    text-align: left;
+  }
+
+  #offcanvasNavbar .navbar-nav .dropdown-menu {
+    width: 100%;
+  }
+}
+
+/* 后台双栏内容在小屏下纵向排列，表格和服务器信息各自在容器内处理溢出。 */
+.dashboard-layout,
+.dashboard-layout > .flex-grow-1,
+#vtableContainer,
+#vtable_wrapper {
+  min-width: 0;
+}
+
+#serverTable {
+  overflow-x: auto;
+}
+
+#serverTable table {
+  min-width: 34rem;
+}
+
+#vtableContainer {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+footer.fixed-bottom {
+  right: 0;
+  left: 0;
+  width: auto;
+  min-width: 0;
+}
+
+footer.fixed-bottom > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767.98px) {
+  .dashboard-layout {
+    flex-direction: column;
+  }
+
+  .dashboard-layout > .tree-panel {
+    width: 100% !important;
+    margin-right: 0 !important;
+  }
+
+  #treeContainer {
+    max-height: 38vh;
+    overflow-y: auto;
+  }
+
+  #serverTable {
+    margin-top: 0.75rem !important;
+    padding: 0.75rem !important;
+  }
+
+  #vtableContainer {
+    padding: 0.75rem !important;
+  }
+
+  #vtable_wrapper > .d-flex,
+  #vtable_wrapper > .row {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  #vtable_wrapper > .row.align-items-center > .col {
+    min-width: 0;
+  }
+
+  #vtable_wrapper .toolbar {
+    justify-content: flex-start !important;
+  }
+
+  #vtable_wrapper .dataTables_filter,
+  #vtable_wrapper .dt-search {
+    width: 100%;
+  }
+
+  #vtable_wrapper .dataTables_filter label,
+  #vtable_wrapper .dt-search label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  #vtable_wrapper .dataTables_filter input,
+  #vtable_wrapper .dt-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #vtable_wrapper .dataTables_paginate,
+  #vtable_wrapper .dt-paging {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  #vtable_wrapper .pagination {
+    flex-wrap: wrap;
+  }
+
+  #vtable .w-min-120,
+  #vtable .w-min-160,
+  #vtable .w-min-200 {
+    min-width: 0 !important;
+  }
+
+  #vtable_wrapper > .d-flex > .dataTables_filter,
+  #vtable_wrapper > .d-flex > .dt-search {
+    flex: 1 1 100%;
+  }
+
+  #vtable_wrapper > .row.align-items-center > .col {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  #vtable_wrapper .dt-buttons {
+    margin-left: 0;
+  }
+
+  #userOffcanvas,
+  #onlineClientOffcanvas {
+    --bs-offcanvas-width: min(28rem, 100vw);
+  }
+
+  /* 移动端账号列表按账号卡片展示，避免表头逐字换行和展开行占位。 */
+  .user-table-container #vtable {
+    display: block;
+    width: 100% !important;
+  }
+
+  .user-table-container #vtable thead {
+    display: none;
+  }
+
+  .user-table-container #vtable tbody {
+    display: block;
+  }
+
+  .user-table-container #vtable tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'username status'
+      'name name'
+      'ip ip'
+      'config mfa'
+      'password password'
+      'actions actions';
+    align-items: center;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+    background: var(--bs-body-bg);
+  }
+
+  .user-table-container #vtable tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .user-table-container #vtable tbody td {
+    display: flex;
+    align-items: center;
+    min-width: 0 !important;
+    padding: 0.55rem 0.75rem;
+    border: 0;
+    background: transparent;
+    text-align: left !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(1) {
+    grid-area: username;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(1) .btn {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(2) {
+    grid-area: password;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(3) {
+    grid-area: ip;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(4) {
+    grid-area: config;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(5) {
+    grid-area: mfa;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(6) {
+    grid-area: status;
+    justify-content: flex-end;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(7) {
+    grid-area: name;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(8) {
+    grid-area: actions;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    border-top: 1px solid var(--bs-border-color);
+  }
+
+  .user-table-container #vtable tbody td:nth-child(2)::before,
+  .user-table-container #vtable tbody td:nth-child(3)::before,
+  .user-table-container #vtable tbody td:nth-child(4)::before,
+  .user-table-container #vtable tbody td:nth-child(5)::before,
+  .user-table-container #vtable tbody td:nth-child(7)::before {
+    flex: 0 0 3rem;
+    margin-right: 0.5rem;
+    color: var(--bs-secondary-color);
+    font-size: 0.8rem;
+  }
+
+  .user-table-container #vtable tbody td:nth-child(2)::before {
+    content: '密码';
+  }
+
+  .user-table-container #vtable tbody td:nth-child(3)::before {
+    content: 'IP地址';
+  }
+
+  .user-table-container #vtable tbody td:nth-child(4)::before {
+    content: '配置';
+  }
+
+  .user-table-container #vtable tbody td:nth-child(5)::before {
+    content: 'MFA';
+  }
+
+  .user-table-container #vtable tbody td:nth-child(7)::before {
+    content: '姓名';
+  }
+
+  .user-table-container #vtable tbody td:nth-child(2) .form-group {
+    flex: 1 1 auto;
+    justify-content: flex-start !important;
+    margin: 0;
+  }
+
+  .user-table-container #vtable tbody td:empty {
+    display: none;
+  }
+
+  .user-table-container #vtable tbody tr.child {
+    display: none;
+  }
+}
+
+/* 小屏弹窗使用视口宽度，并把原本左右并排的表单控件改为纵向布局。 */
+@media (max-width: 575.98px) {
+  .modal .form-group > label {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .modal .form-group input.float-end,
+  .modal .form-group select.float-end,
+  .modal .form-group .input-group.float-end {
+    float: none !important;
+    width: 100% !important;
+  }
+
+  .modal .form-group .progress {
+    float: none !important;
+    width: 100% !important;
+  }
+
+  .modal .form-group .form-text[style*='position: absolute'] {
+    position: static !important;
+    width: 100%;
+  }
+
+  #settingsModal .modal-dialog,
+  #addFirewallModal .modal-dialog,
+  #editFirewallModal .modal-dialog {
+    width: calc(100% - 1rem);
+    max-width: calc(100% - 1rem) !important;
+    margin: 0.5rem auto;
+  }
+
+  #settingsModal .modal-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  #settingsModal .mx-5 {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  #settingsModal .ms-5 {
+    margin-left: 0 !important;
+  }
+
+  #settingsModal .nav-pills .nav-link {
+    padding: 0.45rem 0.6rem;
+  }
+
+  #settingsModal .modal-body,
+  #addFirewallModal .modal-body,
+  #editFirewallModal .modal-body {
+    height: auto !important;
+    max-height: 68vh;
+  }
+
+  #addFirewallModal .modal-body .col-sm-10.d-flex,
+  #editFirewallModal .modal-body .col-sm-10.d-flex {
+    align-items: stretch !important;
+    flex-direction: column;
+    justify-content: flex-start !important;
+  }
+
+  #addFirewallModal .modal-body .col-sm-5,
+  #editFirewallModal .modal-body .col-sm-5 {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #addFirewallModal .modal-body .col-sm-1,
+  #editFirewallModal .modal-body .col-sm-1 {
+    width: 100% !important;
+    height: auto !important;
+    flex-direction: row !important;
+    padding: 0.5rem 0;
+  }
+
+  #addFirewallModal .modal-body .col-sm-1 .btn,
+  #editFirewallModal .modal-body .col-sm-1 .btn {
+    flex: 1 1 0;
+  }
+
+  #mfaValidateModal .modal-body .form-control,
+  #mfaModal .modal-body .form-control {
+    width: 100% !important;
+  }
+
+  #login,
+  #client {
+    height: auto !important;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  #login > .container,
+  #client > .container {
+    height: auto !important;
+    min-height: inherit;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  #login .row.h-100,
+  #client .row.h-100 {
+    height: auto !important;
+    min-height: inherit;
+  }
+
+  #login .card-body,
+  #client .card-body {
+    padding: clamp(1.25rem, 5vw, 2rem) !important;
+  }
+
+  #login .login-logo {
+    margin-bottom: 2rem !important;
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+  }
+
+  #client #welcome {
+    margin-bottom: 2rem !important;
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+    overflow-wrap: anywhere;
+  }
+
+  #client .download-platforms {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  #client .download-platforms .icon-circle {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 56px;
+    margin: 0;
+  }
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+.mobile-more-menu {
+  display: none;
+}
+
+@media (max-width: 767.98px) {
+  .navbar-toggler {
+    display: none;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    min-height: 4.2rem;
+    padding: 0.35rem 0.35rem env(safe-area-inset-bottom);
+    border-top: 1px solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+    box-shadow: 0 -0.25rem 1rem rgba(33, 37, 41, 0.08);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    min-width: 0;
+    min-height: 3.35rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--bs-secondary-color);
+    font-size: 0.72rem;
+    line-height: 1.15;
+    touch-action: manipulation;
+  }
+
+  .mobile-nav-item svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: 0 0 auto;
+  }
+
+  .mobile-nav-item.active {
+    background: rgba(var(--bs-primary-rgb), 0.09);
+    color: var(--bs-primary);
+    font-weight: 600;
+  }
+
+  .mobile-nav-item[aria-expanded='true'] {
+    background: rgba(var(--bs-primary-rgb), 0.09);
+    color: var(--bs-primary);
+  }
+
+  .mobile-nav-item:focus-visible,
+  .mobile-more-item:focus-visible {
+    outline: 2px solid var(--bs-primary);
+    outline-offset: 2px;
+  }
+
+  .mobile-more-menu {
+    position: fixed;
+    right: 0.5rem;
+    bottom: calc(4.6rem + env(safe-area-inset-bottom));
+    z-index: 1040;
+    display: none;
+    width: min(14rem, calc(100vw - 1rem));
+    max-height: min(24rem, 70dvh);
+    overflow-y: auto;
+    padding: 0.55rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.75rem;
+    background: var(--bs-body-bg);
+    box-shadow: 0 0.5rem 1.5rem rgba(33, 37, 41, 0.16);
+  }
+
+  .mobile-more-menu.is-open {
+    display: block;
+  }
+
+  .mobile-more-heading {
+    padding: 0.4rem 0.7rem 0.5rem;
+    color: var(--bs-secondary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .mobile-more-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobile-more-list li + li {
+    border-top: 1px solid var(--bs-border-color);
+  }
+
+  .mobile-more-item {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.7rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: var(--bs-body-color);
+    text-align: left;
+    touch-action: manipulation;
+  }
+
+  .mobile-more-item:hover,
+  .mobile-more-item:focus-visible {
+    background: rgba(var(--bs-primary-rgb), 0.08);
+  }
+
+  body {
+    padding-bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  }
+
+  footer.fixed-bottom {
+    position: static !important;
+    padding: 0.4rem 0.75rem !important;
+  }
+
+  #treeContainer {
+    max-height: 11rem;
+  }
+
+  #serverTable table {
+    display: block;
+    min-width: 0;
+    text-align: left !important;
+  }
+
+  #serverTable thead {
+    display: none;
+  }
+
+  #serverTable tbody {
+    display: block;
+  }
+
+  #serverTable tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #serverTable tbody td {
+    min-width: 0;
+    border: 0;
+    padding: 0.55rem 0.35rem;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+
+  #serverTable tbody td::before {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--bs-secondary-color);
+    font-size: 0.76rem;
+  }
+
+  #serverTable tbody td:nth-child(1)::before {
+    content: 'VPN Server';
+  }
+
+  #serverTable tbody td:nth-child(2)::before {
+    content: '状态';
+  }
+
+  #serverTable tbody td:nth-child(3)::before {
+    content: '上传总流量';
+  }
+
+  #serverTable tbody td:nth-child(4)::before {
+    content: '下载总流量';
+  }
+
+  #serverTable tbody td:nth-child(5)::before {
+    content: '启动时间';
+  }
+}
+
+@media (max-width: 991.98px) {
+  #vtableContainer.table-card-layout #vtable {
+    display: block;
+    width: 100% !important;
+  }
+
+  #vtableContainer.table-card-layout #vtable thead,
+  #vtableContainer.table-card-layout #vtable tbody {
+    display: block;
+  }
+
+  #vtableContainer.table-card-layout #vtable thead {
+    display: none;
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.65rem;
+    background: var(--bs-body-bg);
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody td {
+    display: flex;
+    align-items: flex-start;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    background: transparent;
+    text-align: left !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody td:not(:first-child)::before {
+    flex: 0 0 4.5rem;
+    margin-right: 0.5rem;
+    color: var(--bs-secondary-color);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody tr.child,
+  #vtableContainer.table-card-layout #vtable tbody td:empty {
+    display: none;
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody td.dataTables_empty,
+  #vtableContainer.table-card-layout #vtable tbody td.dt-empty {
+    display: block;
+    grid-area: 1 / 1 / -1 / -1;
+    text-align: center !important;
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody tr td:first-child {
+    font-weight: 600;
+  }
+
+  #vtableContainer.table-status #vtable tbody tr {
+    grid-template-areas:
+      'primary primary'
+      'vpn vpn'
+      'remote remote'
+      'upload download'
+      'connected duration'
+      'actions actions';
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(1) {
+    grid-area: primary;
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(2) {
+    grid-area: vpn;
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(3) {
+    grid-area: remote;
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(4) {
+    grid-area: upload;
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(5) {
+    grid-area: download;
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(6) {
+    grid-area: connected;
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(7) {
+    grid-area: duration;
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(8) {
+    grid-area: actions;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 1px solid var(--bs-border-color);
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(2)::before {
+    content: 'VPN IP';
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(3)::before {
+    content: '用户 IP';
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(4)::before {
+    content: '上传速率';
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(5)::before {
+    content: '下载速率';
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(6)::before {
+    content: '上线时间';
+  }
+
+  #vtableContainer.table-status #vtable tbody td:nth-child(7)::before {
+    content: '时长';
+  }
+
+  #vtableContainer.table-client #vtable tbody tr {
+    grid-template-areas:
+      'name name'
+      'date date'
+      'actions actions';
+  }
+
+  #vtableContainer.table-client #vtable tbody td:nth-child(1) {
+    grid-area: name;
+  }
+
+  #vtableContainer.table-client #vtable tbody td:nth-child(2) {
+    grid-area: date;
+  }
+
+  #vtableContainer.table-client #vtable tbody td:nth-child(3) {
+    grid-area: actions;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 1px solid var(--bs-border-color);
+  }
+
+  #vtableContainer.table-client #vtable tbody td:nth-child(2)::before {
+    content: '日期';
+  }
+
+  #vtableContainer.table-client #vtable tbody td:nth-child(3)::before {
+    content: '操作';
+  }
+
+  #vtableContainer.table-history #vtable tbody tr {
+    grid-template-areas:
+      'username username'
+      'client client'
+      'vpn vpn'
+      'remote remote'
+      'upload download'
+      'connected duration';
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(1) {
+    grid-area: username;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(2) {
+    grid-area: client;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(3) {
+    grid-area: vpn;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(4) {
+    grid-area: remote;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(5) {
+    grid-area: upload;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(6) {
+    grid-area: download;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(7) {
+    grid-area: connected;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(8) {
+    grid-area: duration;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:not(:first-child)::before {
+    flex-basis: 4rem;
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(2)::before {
+    content: '客户端';
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(3)::before {
+    content: 'VPN IP';
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(4)::before {
+    content: '用户 IP';
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(5)::before {
+    content: '上传';
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(6)::before {
+    content: '下载';
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(7)::before {
+    content: '上线时间';
+  }
+
+  #vtableContainer.table-history #vtable tbody td:nth-child(8)::before {
+    content: '在线时长';
+  }
+
+  #vtableContainer.table-firewall #vtable tbody tr {
+    grid-template-areas:
+      'id status'
+      'source source'
+      'destination destination'
+      'policy policy'
+      'comment comment'
+      'created created'
+      'actions actions';
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(1) {
+    grid-area: id;
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(2) {
+    grid-area: source;
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(3) {
+    grid-area: destination;
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(4) {
+    grid-area: policy;
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(5) {
+    grid-area: status;
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(6) {
+    grid-area: comment;
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(7) {
+    grid-area: created;
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(8) {
+    grid-area: actions;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-top: 1px solid var(--bs-border-color);
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(2)::before {
+    content: '源地址';
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(3)::before {
+    content: '目的地址';
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(4)::before {
+    content: '策略';
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(6)::before {
+    content: '备注';
+  }
+
+  #vtableContainer.table-firewall #vtable tbody td:nth-child(7)::before {
+    content: '创建时间';
+  }
+
+  #vtableContainer.table-cert #vtable tbody tr {
+    grid-template-areas:
+      'name name'
+      'type status'
+      'issued expires'
+      'days days';
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(1) {
+    grid-area: name;
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(2) {
+    grid-area: type;
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(3) {
+    grid-area: status;
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(4) {
+    grid-area: issued;
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(5) {
+    grid-area: expires;
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(6) {
+    grid-area: days;
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(2)::before {
+    content: '类型';
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(4)::before {
+    content: '颁发时间';
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(5)::before {
+    content: '过期时间';
+  }
+
+  #vtableContainer.table-cert #vtable tbody td:nth-child(6)::before {
+    content: '剩余天数';
+  }
+
+  #vtableContainer.table-card-layout #vtable tbody td.dataTables_empty,
+  #vtableContainer.table-card-layout #vtable tbody td.dt-empty {
+    grid-area: 1 / 1 / -1 / -1;
+    text-align: center !important;
+  }
+}

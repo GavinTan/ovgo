@@ -1,9 +1,9 @@
 tables.firewall = {
-  scrollY: 'calc(100vh - 300px)',
+  scrollY: window.matchMedia('(min-width: 768px)').matches ? 'calc(100vh - 300px)' : '',
   scrollCollapse: true,
   paging: false,
   autoWidth: false,
-  responsive: false,
+  responsive: true,
   columns: [
     {
       title: 'ID',

@@ -154,6 +154,23 @@ tables.status = {
 const initTable = (tab) => {
   $('#treeMenu').empty();
   $('#treeContainer').parent().hide();
+  $('#vtableContainer')
+    .addClass('table-card-layout')
+    .toggleClass('user-table-container', tab === 'user');
+  $('#vtableContainer')
+    .removeClass('table-status table-user table-client table-history table-firewall table-cert')
+    .addClass(`table-${tab}`);
+
+  const selectedMobileTab = tab === 'firewall' || tab === 'cert' ? 'more' : tab;
+  document.querySelectorAll('.mobile-bottom-nav [data-mobile-tab]').forEach((button) => {
+    const isSelected = button.dataset.mobileTab === selectedMobileTab;
+    button.classList.toggle('active', isSelected);
+    if (isSelected) {
+      button.setAttribute('aria-current', 'page');
+    } else {
+      button.removeAttribute('aria-current');
+    }
+  });
 
   if (tab === 'status') {
     $('#vtableContainer').removeClass('my-3').addClass('my-5');
@@ -184,7 +201,6 @@ const initTable = (tab) => {
   }
 
   vtable = $('#vtable').DataTable({
-    responsive: true,
     colReorder: true,
     language: {
       url: '/static/zh.json',
@@ -195,6 +211,7 @@ const initTable = (tab) => {
       $('ul.pagination').addClass('pagination-sm');
     },
     ...tables[tab],
+    responsive: window.matchMedia('(min-width: 992px)').matches,
   });
 };
 
@@ -206,6 +223,60 @@ if (tabs.includes(urlParams.get('tab'))) {
 } else {
   initTable('status');
 }
+
+$('.mobile-bottom-nav').on('click', '[data-mobile-tab]', function () {
+  const tab = this.dataset.mobileTab;
+  if (tab === 'more') return;
+
+  if (tab === 'status') {
+    window.history.pushState(null, '', '?tab=status');
+    initTable('status');
+    return;
+  }
+
+  const targetByTab = {
+    user: 'showUser',
+    client: 'showClient',
+    history: 'showHistory',
+  };
+  document.getElementById(targetByTab[tab])?.click();
+});
+
+const mobileMoreMenu = document.getElementById('mobileMoreMenu');
+const mobileMoreButton = document.querySelector('.mobile-bottom-nav [data-mobile-tab="more"]');
+
+const closeMobileMoreMenu = () => {
+  mobileMoreMenu.classList.remove('is-open');
+  mobileMoreMenu.setAttribute('aria-hidden', 'true');
+  mobileMoreButton.setAttribute('aria-expanded', 'false');
+};
+
+mobileMoreButton.addEventListener('click', () => {
+  const isOpen = mobileMoreMenu.classList.toggle('is-open');
+  mobileMoreMenu.setAttribute('aria-hidden', String(!isOpen));
+  mobileMoreButton.setAttribute('aria-expanded', String(isOpen));
+  if (isOpen) mobileMoreMenu.querySelector('.mobile-more-item')?.focus();
+});
+
+mobileMoreMenu.addEventListener('click', (event) => {
+  const action = event.target.closest('[data-mobile-target]');
+  if (!action) return;
+
+  const target = document.getElementById(action.dataset.mobileTarget);
+  closeMobileMoreMenu();
+  target?.click();
+});
+
+document.addEventListener('click', (event) => {
+  if (mobileMoreMenu.contains(event.target) || mobileMoreButton.contains(event.target)) return;
+  closeMobileMoreMenu();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !mobileMoreMenu.classList.contains('is-open')) return;
+  closeMobileMoreMenu();
+  mobileMoreButton.focus();
+});
 
 $('#vtable').on('shown.bs.popover', '.btn-delete', function () {
   const popoverInstance = bootstrap.Popover.getInstance(this);
