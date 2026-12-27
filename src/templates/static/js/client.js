@@ -37,10 +37,6 @@ tables.client = {
       },
     ],
   },
-  dom:
-    "<'d-flex justify-content-between align-items-center'fB>" +
-    "<'row'<'col-sm-12'tr>>" +
-    "<'d-flex justify-content-between align-items-center'lip>",
   drawCallback: function (settings) {
     $('#vtable .btn-delete').popover('dispose');
     $('#vtable .btn-delete').popover({

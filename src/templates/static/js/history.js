@@ -23,10 +23,6 @@ tables.history = {
   search: {
     return: true,
   },
-  dom:
-    "<'row align-items-center'<'col d-flex'f><'col d-flex justify-content-center toolbar'><'col d-flex justify-content-end'B>>" +
-    "<'row'<'col-sm-12'tr>>" +
-    "<'d-flex justify-content-between align-items-center'lip>",
   fnInitComplete: function (oSettings, data) {
     $('#vtable_wrapper div.toolbar').html(
       `<div id="datepicker">

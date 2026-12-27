@@ -2,7 +2,6 @@ let treeDataPromise = Promise.resolve();
 
 tables.user = {
   autoWidth: false,
-  responsive: window.matchMedia('(min-width: 768px)').matches,
   columns: [
     {
       title: 'ID',
@@ -128,10 +127,6 @@ tables.user = {
       },
     ],
   },
-  dom:
-    "<'row align-items-center'<'col d-flex'f><'col d-flex justify-content-center toolbar'><'col d-flex justify-content-end'B>>" +
-    "<'row'<'col-sm-12'tr>>" +
-    "<'d-flex justify-content-between align-items-center'lip>",
   fnInitComplete: function (oSettings, data) {
     $('#vtable_wrapper div.toolbar').html(
       `<div class="form-check form-switch form-check-reverse">

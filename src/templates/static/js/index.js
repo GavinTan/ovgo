@@ -12,6 +12,7 @@ await import('/static/js/client.js');
 await import('/static/js/cert.js');
 await import('/static/js/history.js');
 await import('/static/js/firewall.js');
+const { ResponsiveTable } = await import('/static/js/responsive-table.js');
 
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
 const tooltipList = [...tooltipTriggerList].map((tooltipTriggerEl) => new bootstrap.Tooltip(tooltipTriggerEl));
@@ -103,10 +104,6 @@ tables.status = {
       `,
     },
   ],
-  dom:
-    "<'d-md-flex justify-content-between'f<'toolbar'>>" +
-    "<'row'<'col-sm-12'tr>>" +
-    "<'d-md-flex justify-content-between align-items-center'lip>",
   fnInitComplete: function () {
     const interval = setInterval(() => {
       if ($('#serverTable').is(':hidden')) {
@@ -155,11 +152,10 @@ const initTable = (tab) => {
   $('#treeMenu').empty();
   $('#treeContainer').parent().hide();
   $('#vtableContainer')
-    .addClass('table-card-layout')
-    .toggleClass('user-table-container', tab === 'user');
-  $('#vtableContainer')
-    .removeClass('table-status table-user table-client table-history table-firewall table-cert')
-    .addClass(`table-${tab}`);
+    .addClass('responsive-table')
+    .removeClass(
+      'table-card-layout user-table-container table-status table-user table-client table-history table-firewall table-cert'
+    );
 
   const selectedMobileTab = tab === 'firewall' || tab === 'cert' ? 'more' : tab;
   document.querySelectorAll('.mobile-bottom-nav [data-mobile-tab]').forEach((button) => {
@@ -200,18 +196,11 @@ const initTable = (tab) => {
     $('#vtable').empty();
   }
 
-  vtable = $('#vtable').DataTable({
-    colReorder: true,
-    language: {
-      url: '/static/zh.json',
-      loadingRecords: '数据加载中...',
-    },
-    columnDefs: [{ className: 'dt-center', targets: '_all' }],
+  vtable = ResponsiveTable.mount('#vtable', {
     drawCallback: function () {
       $('ul.pagination').addClass('pagination-sm');
     },
     ...tables[tab],
-    responsive: window.matchMedia('(min-width: 992px)').matches,
   });
 };
 

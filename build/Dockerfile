@@ -1,6 +1,6 @@
-FROM alpine:3.23.4
+FROM alpine:3.25.1
 
-RUN apk add --no-cache openssl openvpn iptables iptables-legacy bash supervisor curl sqlite grep mailcap coreutils jq nftables
+RUN apk add --no-cache openssl openvpn=2.7.10-r0 iptables iptables-legacy bash supervisor curl sqlite grep mailcap coreutils jq nftables
 #RUN mkdir /lib64 && ln -s /lib/libc.musl-x86_64.so.1 /lib64/ld-linux-x86-64.so.2
 
 COPY docker-entrypoint.sh /usr/bin

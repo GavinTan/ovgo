@@ -48,15 +48,17 @@
 
 > 裸机部署：目前提供一个支持部分发行版的安装脚本`scripts/openvpn-install.sh`。
 
-运行 openvpn
+构建并运行包含 OpenVPN 2.7.10 的本地镜像
 
 ```shell
+docker build -t yyxx/ovgo:openvpn-2.7.10 ./build
+
 docker run -d \
   --cap-add=NET_ADMIN \
   -p 1194:1194/udp \
   -p 8833:8833 \
   -v $(pwd)/data:/data \
-  yyxx/ovgo
+  yyxx/ovgo:openvpn-2.7.10
 ```
 
 ### compose
@@ -67,12 +69,15 @@ docker run -d \
   yum install -y docker-compose-plugin
   ```
   
-- 创建 docker-compose.yml
+- 在项目根目录使用仓库内的 `docker-compose.yml`
 
   ```yaml
   services:
     openvpn:
       image: yyxx/ovgo
+      build:
+        context: ./build
+        dockerfile: Dockerfile
       cap_add:
         - NET_ADMIN
       ports:
@@ -86,7 +91,7 @@ docker run -d \
 - 运行 openvpn
 
   ```bash
-  docker compose up -d
+  docker compose up -d --build
   ```
 
 

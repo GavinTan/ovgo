@@ -215,6 +215,56 @@
   -webkit-overflow-scrolling: touch;
 }
 
+#vtable_wrapper > .responsive-table-toolbar,
+#vtable_wrapper > .responsive-table-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+#vtable_wrapper > .responsive-table-toolbar {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+#vtable_wrapper > .responsive-table-search {
+  flex: 1 1 14rem;
+}
+
+#vtable_wrapper .dt-search label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+#vtable_wrapper .dt-search input {
+  min-width: 10rem;
+  margin-left: 0;
+}
+
+#vtable_wrapper > .responsive-table-tools {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+#vtable_wrapper > .responsive-table-actions {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+#vtable_wrapper > .responsive-table-footer {
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+#vtable_wrapper > .responsive-table-paging {
+  margin-left: auto;
+}
+
 footer.fixed-bottom {
   right: 0;
   left: 0;
@@ -251,14 +301,19 @@ footer.fixed-bottom > span {
     padding: 0.75rem !important;
   }
 
-  #vtable_wrapper > .d-flex,
-  #vtable_wrapper > .row {
-    flex-wrap: wrap;
-    row-gap: 0.75rem;
+  #vtable_wrapper > .responsive-table-toolbar,
+  #vtable_wrapper > .responsive-table-footer {
+    align-items: stretch;
+    flex-direction: column;
   }
 
-  #vtable_wrapper > .row.align-items-center > .col {
+  #vtable_wrapper > .responsive-table-search,
+  #vtable_wrapper > .responsive-table-tools,
+  #vtable_wrapper > .responsive-table-actions,
+  #vtable_wrapper > .responsive-table-footer > * {
+    width: 100%;
     min-width: 0;
+    flex: 1 1 auto;
   }
 
   #vtable_wrapper .toolbar {
@@ -301,16 +356,6 @@ footer.fixed-bottom > span {
     min-width: 0 !important;
   }
 
-  #vtable_wrapper > .d-flex > .dataTables_filter,
-  #vtable_wrapper > .d-flex > .dt-search {
-    flex: 1 1 100%;
-  }
-
-  #vtable_wrapper > .row.align-items-center > .col {
-    width: 100%;
-    flex: 1 1 100%;
-  }
-
   #vtable_wrapper .dt-buttons {
     margin-left: 0;
   }
@@ -319,48 +364,51 @@ footer.fixed-bottom > span {
   #onlineClientOffcanvas {
     --bs-offcanvas-width: min(28rem, 100vw);
   }
+}
 
-  /* 移动端账号列表按账号卡片展示，避免表头逐字换行和展开行占位。 */
-  .user-table-container #vtable {
+/* 列表组件在窄桌面、平板和手机上根据 data-label 自动排成信息卡片。 */
+@media (max-width: 1199.98px) {
+  #vtableContainer.responsive-table #vtable {
     display: block;
     width: 100% !important;
   }
 
-  .user-table-container #vtable thead {
-    display: none;
-  }
-
-  .user-table-container #vtable tbody {
+  #vtableContainer.responsive-table #vtable thead,
+  #vtableContainer.responsive-table #vtable tbody {
     display: block;
   }
 
-  .user-table-container #vtable tbody tr {
+  #vtableContainer.responsive-table #vtable thead {
+    display: none;
+  }
+
+  #vtableContainer.responsive-table #vtable tbody tr:not(.child) {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      'username status'
-      'name name'
-      'ip ip'
-      'config mfa'
-      'password password'
-      'actions actions';
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
     margin-bottom: 0.75rem;
-    overflow: hidden;
     border: 1px solid var(--bs-border-color);
-    border-radius: 0.5rem;
+    border-radius: 0.65rem;
     background: var(--bs-body-bg);
   }
 
-  .user-table-container #vtable tbody tr:last-child {
+  #vtableContainer.responsive-table #vtable tbody tr:not(.child):last-child {
     margin-bottom: 0;
   }
 
-  .user-table-container #vtable tbody td {
+  #vtableContainer.responsive-table #vtable tbody tr.child,
+  #vtableContainer.responsive-table #vtable tbody td:empty {
+    display: none;
+  }
+
+  #vtableContainer.responsive-table #vtable tbody td {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     min-width: 0 !important;
-    padding: 0.55rem 0.75rem;
+    width: 100% !important;
+    max-width: none;
+    padding: 0.65rem 0.75rem;
     border: 0;
     background: transparent;
     text-align: left !important;
@@ -368,93 +416,43 @@ footer.fixed-bottom > span {
     overflow-wrap: anywhere;
   }
 
-  .user-table-container #vtable tbody td:nth-child(1) {
-    grid-area: username;
+  #vtableContainer.responsive-table #vtable tbody td::before {
+    margin-bottom: 0.25rem;
+    color: var(--bs-secondary-color);
+    content: attr(data-label);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+
+  #vtableContainer.responsive-table #vtable tbody td[data-card-primary='true'] {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--bs-border-color);
     font-size: 1rem;
     font-weight: 600;
   }
 
-  .user-table-container #vtable tbody td:nth-child(1) .btn {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    text-align: left;
+  #vtableContainer.responsive-table #vtable tbody td[data-card-primary='true']::before {
+    display: none;
   }
 
-  .user-table-container #vtable tbody td:nth-child(2) {
-    grid-area: password;
-  }
-
-  .user-table-container #vtable tbody td:nth-child(3) {
-    grid-area: ip;
-  }
-
-  .user-table-container #vtable tbody td:nth-child(4) {
-    grid-area: config;
-  }
-
-  .user-table-container #vtable tbody td:nth-child(5) {
-    grid-area: mfa;
-  }
-
-  .user-table-container #vtable tbody td:nth-child(6) {
-    grid-area: status;
-    justify-content: flex-end;
-  }
-
-  .user-table-container #vtable tbody td:nth-child(7) {
-    grid-area: name;
-  }
-
-  .user-table-container #vtable tbody td:nth-child(8) {
-    grid-area: actions;
+  #vtableContainer.responsive-table #vtable tbody td[data-card-actions='true'] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
     flex-wrap: wrap;
-    gap: 0.35rem 0.75rem;
-    border-top: 1px solid var(--bs-border-color);
+    gap: 0.375rem 0.75rem;
   }
 
-  .user-table-container #vtable tbody td:nth-child(2)::before,
-  .user-table-container #vtable tbody td:nth-child(3)::before,
-  .user-table-container #vtable tbody td:nth-child(4)::before,
-  .user-table-container #vtable tbody td:nth-child(5)::before,
-  .user-table-container #vtable tbody td:nth-child(7)::before {
-    flex: 0 0 3rem;
-    margin-right: 0.5rem;
-    color: var(--bs-secondary-color);
-    font-size: 0.8rem;
-  }
-
-  .user-table-container #vtable tbody td:nth-child(2)::before {
-    content: '密码';
-  }
-
-  .user-table-container #vtable tbody td:nth-child(3)::before {
-    content: 'IP地址';
-  }
-
-  .user-table-container #vtable tbody td:nth-child(4)::before {
-    content: '配置';
-  }
-
-  .user-table-container #vtable tbody td:nth-child(5)::before {
-    content: 'MFA';
-  }
-
-  .user-table-container #vtable tbody td:nth-child(7)::before {
-    content: '姓名';
-  }
-
-  .user-table-container #vtable tbody td:nth-child(2) .form-group {
-    flex: 1 1 auto;
+  #vtableContainer.responsive-table #vtable tbody td[data-card-actions='true'] > .d-flex {
+    flex-wrap: wrap;
     justify-content: flex-start !important;
-    margin: 0;
   }
 
-  .user-table-container #vtable tbody td:empty {
-    display: none;
-  }
-
-  .user-table-container #vtable tbody tr.child {
-    display: none;
+  #vtableContainer.responsive-table #vtable tbody td.dt-empty,
+  #vtableContainer.responsive-table #vtable tbody td.dataTables_empty {
+    display: block;
+    grid-column: 1 / -1;
+    text-align: center !important;
   }
 }
 
@@ -785,367 +783,5 @@ footer.fixed-bottom > span {
 
   #serverTable tbody td:nth-child(5)::before {
     content: '启动时间';
-  }
-}
-
-@media (max-width: 991.98px) {
-  #vtableContainer.table-card-layout #vtable {
-    display: block;
-    width: 100% !important;
-  }
-
-  #vtableContainer.table-card-layout #vtable thead,
-  #vtableContainer.table-card-layout #vtable tbody {
-    display: block;
-  }
-
-  #vtableContainer.table-card-layout #vtable thead {
-    display: none;
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody tr {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    margin-bottom: 0.75rem;
-    overflow: hidden;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 0.65rem;
-    background: var(--bs-body-bg);
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody tr:last-child {
-    margin-bottom: 0;
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody td {
-    display: flex;
-    align-items: flex-start;
-    min-width: 0 !important;
-    width: 100% !important;
-    max-width: none;
-    padding: 0.6rem 0.75rem;
-    border: 0;
-    background: transparent;
-    text-align: left !important;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody td:not(:first-child)::before {
-    flex: 0 0 4.5rem;
-    margin-right: 0.5rem;
-    color: var(--bs-secondary-color);
-    font-size: 0.78rem;
-    font-weight: 400;
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody tr.child,
-  #vtableContainer.table-card-layout #vtable tbody td:empty {
-    display: none;
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody td.dataTables_empty,
-  #vtableContainer.table-card-layout #vtable tbody td.dt-empty {
-    display: block;
-    grid-area: 1 / 1 / -1 / -1;
-    text-align: center !important;
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody tr td:first-child {
-    font-weight: 600;
-  }
-
-  #vtableContainer.table-status #vtable tbody tr {
-    grid-template-areas:
-      'primary primary'
-      'vpn vpn'
-      'remote remote'
-      'upload download'
-      'connected duration'
-      'actions actions';
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(1) {
-    grid-area: primary;
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(2) {
-    grid-area: vpn;
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(3) {
-    grid-area: remote;
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(4) {
-    grid-area: upload;
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(5) {
-    grid-area: download;
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(6) {
-    grid-area: connected;
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(7) {
-    grid-area: duration;
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(8) {
-    grid-area: actions;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    border-top: 1px solid var(--bs-border-color);
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(2)::before {
-    content: 'VPN IP';
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(3)::before {
-    content: '用户 IP';
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(4)::before {
-    content: '上传速率';
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(5)::before {
-    content: '下载速率';
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(6)::before {
-    content: '上线时间';
-  }
-
-  #vtableContainer.table-status #vtable tbody td:nth-child(7)::before {
-    content: '时长';
-  }
-
-  #vtableContainer.table-client #vtable tbody tr {
-    grid-template-areas:
-      'name name'
-      'date date'
-      'actions actions';
-  }
-
-  #vtableContainer.table-client #vtable tbody td:nth-child(1) {
-    grid-area: name;
-  }
-
-  #vtableContainer.table-client #vtable tbody td:nth-child(2) {
-    grid-area: date;
-  }
-
-  #vtableContainer.table-client #vtable tbody td:nth-child(3) {
-    grid-area: actions;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    border-top: 1px solid var(--bs-border-color);
-  }
-
-  #vtableContainer.table-client #vtable tbody td:nth-child(2)::before {
-    content: '日期';
-  }
-
-  #vtableContainer.table-client #vtable tbody td:nth-child(3)::before {
-    content: '操作';
-  }
-
-  #vtableContainer.table-history #vtable tbody tr {
-    grid-template-areas:
-      'username username'
-      'client client'
-      'vpn vpn'
-      'remote remote'
-      'upload download'
-      'connected duration';
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(1) {
-    grid-area: username;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(2) {
-    grid-area: client;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(3) {
-    grid-area: vpn;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(4) {
-    grid-area: remote;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(5) {
-    grid-area: upload;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(6) {
-    grid-area: download;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(7) {
-    grid-area: connected;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(8) {
-    grid-area: duration;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:not(:first-child)::before {
-    flex-basis: 4rem;
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(2)::before {
-    content: '客户端';
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(3)::before {
-    content: 'VPN IP';
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(4)::before {
-    content: '用户 IP';
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(5)::before {
-    content: '上传';
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(6)::before {
-    content: '下载';
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(7)::before {
-    content: '上线时间';
-  }
-
-  #vtableContainer.table-history #vtable tbody td:nth-child(8)::before {
-    content: '在线时长';
-  }
-
-  #vtableContainer.table-firewall #vtable tbody tr {
-    grid-template-areas:
-      'id status'
-      'source source'
-      'destination destination'
-      'policy policy'
-      'comment comment'
-      'created created'
-      'actions actions';
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(1) {
-    grid-area: id;
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(2) {
-    grid-area: source;
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(3) {
-    grid-area: destination;
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(4) {
-    grid-area: policy;
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(5) {
-    grid-area: status;
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(6) {
-    grid-area: comment;
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(7) {
-    grid-area: created;
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(8) {
-    grid-area: actions;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    border-top: 1px solid var(--bs-border-color);
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(2)::before {
-    content: '源地址';
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(3)::before {
-    content: '目的地址';
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(4)::before {
-    content: '策略';
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(6)::before {
-    content: '备注';
-  }
-
-  #vtableContainer.table-firewall #vtable tbody td:nth-child(7)::before {
-    content: '创建时间';
-  }
-
-  #vtableContainer.table-cert #vtable tbody tr {
-    grid-template-areas:
-      'name name'
-      'type status'
-      'issued expires'
-      'days days';
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(1) {
-    grid-area: name;
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(2) {
-    grid-area: type;
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(3) {
-    grid-area: status;
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(4) {
-    grid-area: issued;
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(5) {
-    grid-area: expires;
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(6) {
-    grid-area: days;
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(2)::before {
-    content: '类型';
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(4)::before {
-    content: '颁发时间';
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(5)::before {
-    content: '过期时间';
-  }
-
-  #vtableContainer.table-cert #vtable tbody td:nth-child(6)::before {
-    content: '剩余天数';
-  }
-
-  #vtableContainer.table-card-layout #vtable tbody td.dataTables_empty,
-  #vtableContainer.table-card-layout #vtable tbody td.dt-empty {
-    grid-area: 1 / 1 / -1 / -1;
-    text-align: center !important;
   }
 }

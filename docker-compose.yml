@@ -1,6 +1,9 @@
 services:
   openvpn:
     image: yyxx/ovgo
+    build:
+      context: ./build
+      dockerfile: Dockerfile
     cap_add:
       - NET_ADMIN
     ports:

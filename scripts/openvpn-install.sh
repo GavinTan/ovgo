@@ -4,7 +4,7 @@ set -e
 #安装数据目录
 OVPN_DATA="/data/ovgo"
 
-OPENVPN_VERSION="2.6.17"
+OPENVPN_VERSION="2.7.10"
 
 SUPERVISOR_CONF="/etc/supervisord.conf"
 SUPERVISOR_START="systemctl restart supervisor"
