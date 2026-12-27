@@ -35,13 +35,13 @@
         flex-direction: row;
       }
 
-      .offcanvas-body button.nav-link {
+      #adminNavbar button.nav-link {
         color: rgba(255, 255, 255, 0.85) !important;
       }
 
-      .offcanvas-body button.nav-link:hover,
-      .offcanvas-body button.nav-link:focus,
-      .offcanvas-body button.nav-link:active {
+      #adminNavbar button.nav-link:hover,
+      #adminNavbar button.nav-link:focus,
+      #adminNavbar button.nav-link:active {
         color: #fff !important;
       }
 
@@ -315,39 +315,14 @@
   </head>
 
   <body class="bg-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <nav class="navbar navbar-expand navbar-dark bg-primary">
       <div class="container-fluid">
         <a class="navbar-brand" href="/">
           <img src="/static/logo.png" alt="OVGO" />
         </a>
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="offcanvas"
-          data-bs-target="#offcanvasNavbar"
-          aria-controls="offcanvasNavbar"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div
-          class="offcanvas-lg offcanvas-end flex-grow-1 bg-primary"
-          tabindex="-1"
-          id="offcanvasNavbar"
-          aria-labelledby="offcanvasNavbarLabel"
-        >
-          <div class="offcanvas-header">
-            <h5 class="offcanvas-title text-white" id="offcanvasNavbarLabel">OVGO</h5>
-            <button
-              type="button"
-              class="btn-close btn-close-white"
-              data-bs-dismiss="offcanvas"
-              data-bs-target="#offcanvasNavbar"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="offcanvas-body">
-            <ul class="navbar-nav flex-row flex-wrap ms-md-auto">
+        <!-- 平板和桌面共用顶部菜单，手机通过底部菜单访问相同管理操作。 -->
+        <div class="d-none d-md-flex flex-grow-1" id="adminNavbar">
+            <ul class="navbar-nav flex-row flex-nowrap ms-auto">
               <li class="nav-item dropdown">
                 <button
                   type="button"
@@ -484,9 +459,8 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item py-2 py-lg-1 col-12 col-lg-auto">
-                <div class="vr d-none d-lg-flex h-100 mx-lg-2 text-white"></div>
-                <hr class="d-lg-none my-2 text-white-50" />
+              <li class="nav-item py-1">
+                <div class="vr d-flex h-100 mx-2 text-white"></div>
               </li>
               <li class="nav-item dropdown">
                 <button
@@ -496,7 +470,7 @@
                   aria-expanded="false"
                   data-bs-display="static"
                 >
-                  <span class="d-grid gap-2 d-md-flex justify-content-md-end">
+                  <span class="d-flex align-items-center gap-2">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -563,7 +537,6 @@
                 </ul>
               </li>
             </ul>
-          </div>
         </div>
       </div>
     </nav>

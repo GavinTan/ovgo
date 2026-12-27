@@ -176,24 +176,6 @@
     margin-left: 0;
   }
 
-/* 后台导航在窄屏下改为纵向菜单，避免菜单项挤在一行。 */
-@media (max-width: 991.98px) {
-  #offcanvasNavbar .navbar-nav.flex-row {
-    align-items: stretch;
-    flex-direction: column !important;
-  }
-
-  #offcanvasNavbar .navbar-nav > .nav-item.dropdown > .nav-link {
-    width: 100%;
-    padding: 0.75rem 0;
-    text-align: left;
-  }
-
-  #offcanvasNavbar .navbar-nav .dropdown-menu {
-    width: 100%;
-  }
-}
-
 /* 后台双栏内容在小屏下纵向排列，表格和服务器信息各自在容器内处理溢出。 */
 .dashboard-layout,
 .dashboard-layout > .flex-grow-1,
@@ -620,10 +602,6 @@ footer.fixed-bottom > span {
 }
 
 @media (max-width: 767.98px) {
-  .navbar-toggler {
-    display: none;
-  }
-
   .mobile-bottom-nav {
     position: fixed;
     right: 0;
