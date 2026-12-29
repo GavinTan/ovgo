@@ -1,3 +1,5 @@
+let treeDataPromise = Promise.resolve();
+
 tables.user = {
   autoWidth: false,
   responsive: true,
@@ -165,7 +167,11 @@ tables.user = {
     });
   },
   ajax: function (data, callback, settings) {
-    request.get(`/ovpn/group/${cgid}/users`).then((data) => callback({ data: data?.users, authUser: data?.authUser }));
+    // 等待分组加载完成，确保 cgid 已有值。
+    treeDataPromise
+      .catch(() => {})
+      .then(() => request.get(`/ovpn/group/${cgid}/users`))
+      .then((data) => callback({ data: data?.users, authUser: data?.authUser }));
   },
 };
 
@@ -748,6 +754,14 @@ function refreshTree(data) {
     expandedIds.add(tree[0].id);
   }
   renderTree(tree, treeMenu);
+
+  if (tree.length > 0) {
+    // 保留当前选中的分组，未选择或分组已被删除时选中根节点。
+    if (!data.some((item) => item.id === cgid)) {
+      cgid = tree[0].id;
+    }
+    treeMenu.querySelector(`.tree-item[data-id="${cgid}"]`)?.classList.add('selected');
+  }
 }
 
 const contextMenu = document.getElementById('contextMenu');
@@ -883,7 +897,7 @@ $('#treeVpnConfigSumbit').click(function () {
 });
 
 export function getTreeData() {
-  request.get('/ovpn/group').then((data) => {
+  treeDataPromise = request.get('/ovpn/group').then((data) => {
     refreshTree(data);
   });
 }
