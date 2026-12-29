@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"crypto/subtle"
 	"database/sql"
 	"encoding/base64"
@@ -35,6 +36,54 @@ type User struct {
 	LastLoginAt  *time.Time `json:"lastLoginAt,omitempty" form:"lastLoginAt,omitempty"`
 	CreatedAt    time.Time  `json:"createdAt,omitempty" form:"createdAt,omitempty"`
 	UpdatedAt    time.Time  `json:"updatedAt,omitempty" form:"updatedAt,omitempty"`
+}
+
+const (
+	queuedClientIPPrefix     = ".ovip"
+	queuedClientConfigPrefix = ".ovc"
+)
+
+func queueClientIP(dataDir, username, ipAddr string) error {
+	return queueClientFile(dataDir, queuedClientIPPrefix, username, ipAddr)
+}
+
+func queueClientConfig(dataDir, username, config string) error {
+	return queueClientFile(dataDir, queuedClientConfigPrefix, username, config)
+}
+
+// queueClientFile 按用户名暂存内容，供 docker-entrypoint.sh 在 client-connect 时读取。
+// 内容为空时删除该用户之前遗留的文件，避免重协商留下的旧内容在下次连接时生效。
+func queueClientFile(dataDir, prefix, username, content string) error {
+	destination := queuedClientFilePath(dataDir, prefix, username)
+	if content == "" {
+		err := os.Remove(destination)
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+
+	tmp, err := os.CreateTemp(dataDir, prefix+"-*")
+	if err != nil {
+		return err
+	}
+	tmpPath := tmp.Name()
+	defer os.Remove(tmpPath)
+
+	if _, err := tmp.WriteString(content); err != nil {
+		tmp.Close()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		return err
+	}
+
+	return os.Rename(tmpPath, destination)
+}
+
+func queuedClientFilePath(dataDir, prefix, username string) string {
+	usernameHash := sha256.Sum256([]byte(username))
+	return path.Join(dataDir, fmt.Sprintf("%s-%x", prefix, usernameHash))
 }
 
 func (u *User) BeforeSave(tx *gorm.DB) (err error) {
@@ -218,8 +267,8 @@ func (u *User) Login(clogin bool) error {
 				}
 			}
 
-			if u.IpAddr != "" {
-				os.WriteFile(path.Join(ovData, ".ovip"), []byte(u.IpAddr), 0644)
+			if err := queueClientIP(ovData, u.Username, u.IpAddr); err != nil {
+				return fmt.Errorf("保存客户端固定 IP 失败: %w", err)
 			}
 
 			var ovconfig sql.NullString
@@ -248,8 +297,8 @@ func (u *User) Login(clogin bool) error {
 				WHERE config IS NOT NULL
 			`, u.Gid).Scan(&ovconfig)
 
-			if ovconfig.Valid {
-				os.WriteFile(path.Join(ovData, ".ovc"), []byte(ovconfig.String), 0644)
+			if err := queueClientConfig(ovData, u.Username, ovconfig.String); err != nil {
+				return fmt.Errorf("保存客户端分组配置失败: %w", err)
 			}
 		}
 
